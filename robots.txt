@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kharazmi-mohammadreza.github.io/sitemap-index.xml
