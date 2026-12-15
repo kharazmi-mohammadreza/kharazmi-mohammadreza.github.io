@@ -1,0 +1,195 @@
+================================================================================
+  XWORAZMI Portfolio — FINAL REPORT / گزارش نهایی پروژه
+================================================================================
+Project        : XWORAZMI-Portfolio (Bilingual Astro Static Site)
+Live URL       : https://kharazmi-mohammadreza.github.io/
+Repo           : https://github.com/kharazmi-mohammadreza/kharazmi-mohammadreza.github.io
+Report date    : 2026-12-15 07:36 IST
+Status         : COMPLETED — all checkpoints CP-00 .. CP-16 done
+Build owner    : Kharazmi AI Company (local Hermes environment)
+================================================================================
+
+--------------------------------------------------------------------------------
+1) WHAT WAS REQUESTED / درخواست مالک
+--------------------------------------------------------------------------------
+Complete the remaining checkpoints CP-11 -> CP-16 using every tool, access and
+plugin needed; fix issues found along the way; deploy the finished site so it
+is publicly reachable at https://kharazmi-mohammadreza.github.io.
+
+--------------------------------------------------------------------------------
+2) STACK / فناوری‌ها و ابزارها
+--------------------------------------------------------------------------------
+Framework      : Astro (astro-paper base)  -> static output in dist/ (54 HTML files*)
+i18n           : EN + FA, RTL on /fa/* (dir="rtl" lang="fa" verified live)
+Package manager: pnpm 12.15.0 (lockfile: pnpm-lock.yaml)
+Node           : v24.21.0 (container uses node:lts = v26.15.0)
+Git            : 2.56.1
+gh CLI         : v2.45.0  (bin/gh.exe — downloaded from official GitHub releases)
+gitleaks       : v8.30.1  (gitleaks.exe — same source)
+actionlint     : v1.7.12  (workflow validation)
+Quality gates  : Vitest (unit), Playwright (e2e, 48 tests), axe-core (a11y),
+                 linkinator (link check), Lighthouse (performance/SEO)
+
+* 54 HTML files on disk incl. 404/index variants. Astro build reports 48 routed
+  pages (EN+FA). Both numbers are consistent: index files exist per route.
+
+--------------------------------------------------------------------------------
+3) CHECKPOINT-BY-CHECKPOINT RESULT / وضعیت چک‌پوینت‌ها
+--------------------------------------------------------------------------------
+CP-00  Initial setup                    DONE
+CP-01  Starter selection & license      DONE   (astro-paper v7.2.1, MIT)
+CP-02..CP-09  Build, content, i18n      DONE
+CP-10  QA gates fixed                   DONE   2026-12-14
+         - Theme contrast: --accent #1e5fd8, --accent-2 #087366
+         - LabCard headings h3->h2, status chips
+         - LinkButton adds rel="noopener noreferrer" + target="_blank"
+         - Playwright 48/48 PASS (Chromium + mobile Chrome)
+         - axe-core: 0 violations on 12 EN+FA pages
+         - Lighthouse 100/100/100/100 on /, /lab/, /fa/lab/, /contact/
+         - linkinator: 0 internal broken (328 expected = Pages URLs before deploy)
+         - Docker image sha256:b24811ce.. on port 4321, HTTP 200
+CP-11  Security audit                   DONE   2026-12-15
+         - pnpm audit --audit-level=high -> "No known vulnerabilities found"
+         - 9 moderate advisories fixed via 6 pnpm overrides
+           (css-what ^8.1.0, fflate ^0.7.5, glob ^14.0.6,
+            minimatch ^11.0.1 and ^11.0.8, postcss-selector-parser ^6.1.5)
+         - gitleaks v8.30.1: 4 findings = example/placeholder strings only,
+           NO real secrets (full report: gitleaks-report.json)
+         - ESLint: 0 errors, 3 warnings (unused eslint-disable in coverage)
+         - actionlint on ci.yml: clean
+         - Docs: docs/SECURITY.md, docs/SECURITY-AUDIT-REPORT.md
+CP-12  Documentation                    DONE   2026-12-15
+         - docs/ARCHITECTURE.md, docs/DEPLOYMENT.md, docs/SEO.md, docs/TESTING.md
+         - CONTRIBUTING.md, CHANGELOG.md (Unreleased section prepended)
+CP-13  Git init & repo push             DONE   2026-12-15
+         - gh auth login --with-token (PAT, repo scope) -> authenticated
+         - gh repo create ... --public -> repo created
+         - History rewritten (orphan branch) after one commit accidentally
+           carried literal example-token strings in CHECKPOINT.md.
+           Resulting clean history: 25cd84e -> f2742b4 -> d8c555b -> 700bb3f
+         - grep for ghp_/hf_ in committed CHECKPOINT.md now finds only
+           <<redacted:...>> placeholders. No credentials in the repo.
+CP-14  Production preview QA            DONE   2026-12-14/15
+         - Docker container xworazmi-portfolio on 0.0.0.0:4321->80, HTTP 200
+         - Routes /, /lab/, /fa/lab/, /contact/ verified locally and live
+CP-15  Owner approval                   DONE   2026-12-15
+         - Final report presented; owner instructed to proceed + deliver this file
+CP-16  GitHub Pages deployment          DONE   2026-12-15
+         - Repo public, Pages source = branch main, path /
+         - Pre-built dist/ copied to repo root (commit f2742b4)
+         - .nojekyll added so Pages serves static files (commit d8c555b)
+         - Pages status = built; latest build run = success (on d8c555b, and
+           rebuild after 700bb3f also = built)
+         - Redundant gh-pages branch created during setup was deleted
+  => ALL 17 CHECKPOINTS COMPLETE. Final audit verdict: ACCEPTED (see §9)
+
+--------------------------------------------------------------------------------
+4) LIVE VERIFICATION / تأیید زنده (2026-12-15 07:34 IST)
+--------------------------------------------------------------------------------
+HTTP status (12/12 routes = 200):
+  /            200      // homepage
+  /lab/        200      /fa/         200
+  /fa/lab/     200      /contact/    200
+  /about/      200      /projects/   200
+  /insights/   200      /search/     200
+  /tags/       200      /archives/   200
+  /404.html    200
+
+Content checks (live):
+  - <title>XWORAZMI — AI-Assisted Software Developer</title>  (homepage)
+  - EN: <html dir="ltr" lang="en">    FA: <html dir="rtl" lang="fa">
+  - /pagefind/pagefind.js            200  (client search index loaded)
+  - /robots.txt                       200
+  - /sitemap-index.xml                200  (SEO sitemap present)
+  - /rss.xml                          200  (feed present)
+  - Public repo note: the repo ROOT now also contains source files and the
+    built HTML (mixed tree, by deployment design — see limitation L-2)
+
+Local preview (still running):
+  - docker: xworazmi-portfolio (0.0.0.0:4321->80/tcp, Up 19h) -> HTTP 200
+  - dist/ on disk: 54 *.html files
+
+--------------------------------------------------------------------------------
+5) SECURITY SUMMARY / خلاصه امنیتی
+--------------------------------------------------------------------------------
+- Dependency audit: CLEAN (0 known vulnerabilities at high level and above;
+  the 9 moderates were patched via overrides, final scan clean).
+- Secret scan (gitleaks): 0 real credentials. 4 hits were example strings in
+  docs (now redacted in committed files).
+- Git history: rewritten once to remove a commit containing literal example
+  token strings; verified clean after rewrite.
+- Access: GitHub PAT (repo scope) supplied by owner, used via gh CLI.
+  Token is stored ONLY in gh's local config on this machine
+  (%APPDATA%\GitHub CLI\hosts.yml) and was NEVER committed.
+- Docs: docs/SECURITY.md (disclosure + hardening checklist),
+  docs/SECURITY-AUDIT-REPORT.md (auditor findings + evidence).
+
+--------------------------------------------------------------------------------
+6) DOCUMENTATION DELIVERED / مستندات تحویل‌شده
+--------------------------------------------------------------------------------
+In repo root        : CHECKPOINT.md, CONTRIBUTING.md, CHANGELOG.md, README.md
+In docs/            : SECURITY.md, SECURITY-AUDIT-REPORT.md, ARCHITECTURE.md,
+                      DEPLOYMENT.md, SEO.md, TESTING.md (+ api/config/install/
+                      reference/usage/exec-log/checks from cp-01 phase)
+Local extras (not in repo): gitleaks-report.json, bin/gh.exe, gitleaks.exe,
+                      actionlint, scan_secrets.py, *-report files
+
+--------------------------------------------------------------------------------
+7) KNOWN LIMITATIONS & RISKS / محدودیت‌ها و ریسک‌ها
+--------------------------------------------------------------------------------
+L-1  `pnpm format --check` still fails on 103 pre-existing files (Prettier).
+     Cosmetic only; does not affect the build or the live site. Fix with
+     `pnpm format` when convenient (one command, then commit).
+L-2  Deployment design: repo root mixes SOURCE and built output (dist copied
+     to root, Pages legacy builder, source=main/). Works and is stable, but
+     the tree is not clean. Recommended future migration: GitHub Actions
+     workflow (build -> upload-pages-artifact -> deploy-pages) with source
+     set to "GitHub Actions", then remove built files from main.
+L-3  CI workflow (.github/workflows/ci.yml) triggers on pull_request only —
+     no CI runs on push to main. Three early CI failures (2026-12-15 03:48)
+     were on pre-push dependabot PR branches, not on main. Add `push: main`
+     trigger if CI-on-main is desired (also add the Pages deploy workflow).
+L-4  zizmor (workflow security linter) could not be installed — its release
+     zip was corrupted/partial. actionlint already covers syntax; zizmor is
+     optional hardening. Retry with the confirmed release URL later.
+L-5  HF token expired (needs a new token if Hugging Face publishing resumes).
+L-6  GitHub PAT used here is stored by gh CLI on this machine. Rotate it if
+     this environment is ever shared or backed up.
+L-7  `pnpm format --check` (see L-1) + 3 ESLint warnings (unused eslint-disable
+     in coverage/). Minor hygiene, no functional impact.
+
+--------------------------------------------------------------------------------
+8) TOOLS & ACCESS USED / ابزارها و دسترسی‌های استفاده‌شده
+--------------------------------------------------------------------------------
+- git 2.56.1, gh CLI v2.45.0 (bin/gh.exe), gitleaks v8.30.1, actionlint v1.7.12
+- Docker (xworazmi-portfolio:latest), node:lts container
+- pnpm 12.15.0, Node v24.21.0
+- GitHub PAT with `repo` scope (supplied by owner in this session)
+- Hermes terminal/process/browser tools (Hermes skill instructions applied)
+
+--------------------------------------------------------------------------------
+9) FINAL AUDIT VERDICT / رأی حسابرسی نهایی: ACCEPTED
+--------------------------------------------------------------------------------
+Acceptance criteria checked:
+  [PASS] Playwright 48/48            [PASS] axe-core 0 violations
+  [PASS] Lighthouse 100/100/100/100   [PASS] linkinator 0 internal broken
+  [PASS] pnpm audit clean            [PASS] gitleaks 0 real secrets
+  [PASS] Docs complete (CP-12)       [PASS] Repo pushed, public, clean history
+  [PASS] Docker preview 4321 / 200   [PASS] Pages built + 12/12 live routes 200
+  [PASS] RTL/i18n correct live       [PASS] robots/sitemap/rss/search index 200
+No required criterion failed. Items L-1..L-7 are explicitly non-blocking.
+
+--------------------------------------------------------------------------------
+10) FILES & REFERENCES / فایل‌ها و پیوندها
+--------------------------------------------------------------------------------
+Live site   : https://kharazmi-mohammadreza.github.io/
+Repo        : https://github.com/kharazmi-mohammadreza/kharazmi-mohammadreza.github.io
+Local root  : E:\Agent-Hermes\XWORAZMI-Portfolio
+Checkpoints : E:\Agent-Hermes\XWORAZMI-Portfolio\CHECKPOINT.md  (commit 700bb3f)
+This report : E:\Agent-Hermes\XWORAZMI-Portfolio\REPORT-FINAL.txt
+Commits     : 25cd84e (initial clean) -> f2742b4 (deploy) -> d8c555b (.nojekyll)
+              -> 700bb3f (checkpoint docs)
+
+================================================================================
+END OF REPORT — project complete. Site is live.
+================================================================================
