@@ -1,0 +1,41 @@
+/* Register design tokens for Tailwind v4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --font-app: var(--font-inter), var(--font-vazirmatn), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Light theme values */
+:root,
+[data-theme="light"] {
+  --background: #f7f9fc;
+  --surface: #ffffff;
+  --foreground: #0b1220;
+  --accent: #1e5fd8;  /* Darker for 4.5:1 contrast */
+  --accent-foreground: #ffffff;
+  --accent-2: #087366; /* Darker for 4.5:1 contrast */
+  --muted: #e8eef8;
+  --muted-foreground: #52617a;
+  --border: #dbe4f0;
+}
+
+/* Dark theme values — XWORAZMI palette */
+[data-theme="dark"] {
+  --background: #0b1220;
+  --surface: #111c2e;
+  --foreground: #e8eef8;
+  --accent: #4f8cff;
+  --accent-foreground: #07101f;
+  --accent-2: #28c7b7;
+  --muted: #111c2e;
+  --muted-foreground: #94a3b8;
+  --border: #1c2a44;
+}

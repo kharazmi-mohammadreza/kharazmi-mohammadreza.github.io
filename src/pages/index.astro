@@ -1,0 +1,91 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostsIndex from "@/components/home/PostsIndex.astro";
+import Socials from "@/components/Socials.astro";
+import config from "@/config";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const { site } = config;
+const locale = Astro.currentLocale ?? config.site.lang;
+const localeUrl = (path: string) => getRelativeLocaleUrl(locale, path);
+
+const focusAreas = [
+  "AI-Assisted Development",
+  "Python & Automation",
+  "AI Agents",
+  "Local LLMs & RAG",
+  "Cybersecurity",
+  "Technical Research",
+];
+
+const tagline = "Building Intelligent Systems.";
+const tagline2 = "Engineering Beyond Code.";
+const supporting = "I turn complex ideas into practical software systems.";
+---
+
+<Layout
+  title="XWORAZMI — AI-Assisted Software Developer"
+  description={site.description}
+>
+  <Header />
+  <main id="main-content" class="flex flex-col gap-20 md:gap-40 pb-16">
+    <!-- Hero -->
+    <section class="max-w-4xl w-full self-center flex flex-col gap-6 md:gap-8">
+      <span class="text-sm font-semibold text-accent-2 tracking-wide">
+        Mohammadreza Kharazmi · XWORAZMI
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+        AI-Assisted Software Developer
+        <span class="block text-accent md:text-4xl md:text-4xl">
+          AI Systems &amp; Automation
+        </span>
+      </h1>
+      <p class="text-lg md:text-xl text-muted-foreground max-w-2xl">
+        {supporting}
+      </p>
+      <p class="text-sm font-semibold text-foreground/80">
+        {tagline} <span class="text-accent-2">{tagline2}</span>
+      </p>
+
+      <ul class="flex flex-wrap gap-2">
+        {focusAreas.map(area => (
+          <li>
+            <span class="inline-block rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              {area}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href={localeUrl("projects")}
+          class="focus-outline rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
+        >
+          View Projects
+        </a>
+        <a
+          href={localeUrl("about")}
+          class="focus-outline rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent"
+        >
+          About
+        </a>
+        <div class="flex items-center gap-2">
+          <Socials />
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest articles -->
+    <section class="max-w-4xl w-full self-center">
+      <h2 class="text-2xl font-bold mb-5">
+        <span class="text-accent-2">#</span> Latest Articles
+      </h2>
+      <PostsIndex type="list" />
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

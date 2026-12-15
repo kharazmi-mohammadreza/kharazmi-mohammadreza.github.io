@@ -1,0 +1,63 @@
+{
+  "name": "xworazmi-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && pagefind --site dist && node copy-pagefind.mjs",
+    "preview": "astro preview",
+    "sync": "astro sync",
+    "astro": "astro",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "test:unit:cov": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
+    "test:broken": "linkinator dist --recurse --skip http://localhost",
+    "audit:deps": "pnpm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.9",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.12",
+    "dayjs": "^1.11.23",
+    "lodash.kebabcase": "^4.1.1",
+    "rehype-callouts": "^2.2.0",
+    "remark-collapse": "^0.1.2",
+    "remark-toc": "^9.0.0",
+    "satori": "^0.63.2",
+    "sharp": "^0.35.5",
+    "slugify": "^1.6.9",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@pagefind/default-ui": "^1.6.0",
+    "@playwright/test": "^1.66.0",
+    "@shikijs/transformers": "^4.6.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/lodash.kebabcase": "^4.1.9",
+    "@types/node": "^24.0.0",
+    "@typescript-eslint/parser": "^8.73.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-astro": "^3.2.1",
+    "lighthouse": "^13.8.0",
+    "linkinator": "^8.1.0",
+    "pagefind": "^1.6.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "0.14.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

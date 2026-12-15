@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import LabCard from "./_components/LabCard.astro";
+import config from "@/config";
+
+const experiments = await getCollection("lab");
+experiments.sort((a, b) => {
+  const da = a.data.pubDatetime?.getTime() ?? 0;
+  const db = b.data.pubDatetime?.getTime() ?? 0;
+  return db - da;
+});
+---
+
+<Layout
+  title={`Engineering Lab | ${config.site.title}`}
+  description="Technical experiments: local LLMs, RAG, AI agents, Python automation, security, and benchmarking — documented with evidence, not invented results."
+>
+  <Header />
+  <Breadcrumb />
+  <Main
+    pageTitle="Engineering Lab"
+    pageDesc="Technical experiments and hands-on investigations. Each entry records objective, method, and caveats — no fabricated benchmarks."
+  >
+    <div class="flex flex-col gap-4">
+      {experiments.length === 0 ? (
+        <p class="text-muted-foreground">Experiments are being documented.</p>
+      ) : (
+        experiments.map(experiment => <LabCard lab={experiment} />)
+      )}
+    </div>
+  </Main>
+  <Footer />
+</Layout>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "./_components/ProjectCard.astro";
+import config from "@/config";
+
+const projects = await getCollection("projects");
+
+// Featured first, then by date (newest) when available.
+projects.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  const da = a.data.pubDatetime?.getTime() ?? 0;
+  const db = b.data.pubDatetime?.getTime() ?? 0;
+  return db - da;
+});
+---
+
+<Layout
+  title={`Projects | ${config.site.title}`}
+  description="Selected software projects, engineering case studies, and AI experiments."
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main
+    pageTitle="Projects"
+    pageDesc="Selected software projects, engineering case studies, and AI experiments."
+  >
+    <div class="flex flex-col gap-4">
+      {projects.map(project => <ProjectCard {project} />)}
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>

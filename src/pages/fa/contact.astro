@@ -1,0 +1,81 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const email = "kharazmi.mohammadreza@yahoo.com";
+const github = "https://github.com/kharazmi-mohammadreza";
+const huggingFace = "https://huggingface.co/XWORAZMI";
+---
+
+<Layout
+  title={`تماس | ${config.site.title}`}
+  description="برای همکاری، سؤالات یا مکاتبات حرفه‌ای با من در ارتباط باشید."
+  dir="rtl"
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="تماس" pageDesc="همکاری، سؤال، یا مکاتبه.">
+    <div class="my-8">
+      <p class="mb-6 text-foreground/90">
+        من برای همکاری، گفت‌وگوی فنی و فرصت‌های حرفه‌ای در دسترس هستم.
+        سریع‌ترین راه‌ها برای ارتباط:
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a
+          href={`mailto:${email}`}
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">✉️</span>
+          <span>
+            <span class="block text-sm font-semibold">ایمیل</span>
+            <span class="block text-sm text-muted-foreground" dir="ltr">
+              {email}
+            </span>
+          </span>
+        </a>
+
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">💻</span>
+          <span>
+            <span class="block text-sm font-semibold">گیت‌هاب</span>
+            <span class="block text-sm text-muted-foreground" dir="ltr">
+              github.com/kharazmi-mohammadreza
+            </span>
+          </span>
+        </a>
+
+        <a
+          href={huggingFace}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">🤖</span>
+          <span>
+            <span class="block text-sm font-semibold">هاگینگ‌فیس</span>
+            <span class="block text-sm text-muted-foreground" dir="ltr">
+              huggingface.co/XWORAZMI
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-8 rounded-lg bg-muted/40 p-4 text-sm text-muted-foreground">
+        <strong class="text-foreground">توجه:</strong> فرم تماس ندارم و داده
+        بازدیدکننده جمع‌آوری نمی‌کنم. برای همکاری پروژه‌ای، لطفاً توضیح کوتاهی
+        از کار و زمان‌بندی را ارسال کنید.
+      </div>
+    </div>
+  </Main>
+  <Footer />
+</Layout>

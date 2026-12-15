@@ -1,0 +1,89 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostsIndex from "@/components/home/PostsIndex.astro";
+import Socials from "@/components/Socials.astro";
+import config from "@/config";
+
+const { site } = config;
+
+const focusAreas = [
+  "توسعه با کمک هوش مصنوعی",
+  "پایتون و اتوماسیون",
+  "هوش مصنوعی و ربات‌ها",
+  "LLM محلی و RAG",
+  "امنیت سایبری",
+  "پژوهش فنی",
+];
+
+const tagline = "سیستم‌های هوشمند می‌سازم.";
+const tagline2 = "مهندسی فراتر از کد.";
+const supporting = "ایده‌های پیچیده را به سیستم‌های عملی تبدیل می‌کنم.";
+---
+
+<Layout
+  title={`XWORAZMI — ${site.description}`}
+  description={site.description}
+  dir="rtl"
+>
+  <Header />
+  <main id="main-content" class="flex flex-col gap-20 md:gap-40 pb-16">
+    <!-- Hero -->
+    <section class="max-w-4xl w-full self-center flex flex-col gap-6 md:gap-8">
+      <span class="text-sm font-semibold text-accent-2 tracking-wide">
+        Mohammadreza Kharazmi · XWORAZMI
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-snug text-start">
+        توسعه‌دهنده نرم‌افزار با کمک هوش مصنوعی
+        <span class="mt-2 block text-accent md:text-3xl">
+          سیستم‌ها و اتوماسیون هوشمند
+        </span>
+      </h1>
+      <p class="text-lg md:text-xl text-muted-foreground max-w-2xl">
+        {supporting}
+      </p>
+      <p class="text-sm font-semibold text-foreground/80">
+        {tagline} <span class="text-accent-2">{tagline2}</span>
+      </p>
+
+      <ul class="flex flex-wrap gap-2">
+        {focusAreas.map(area => (
+          <li>
+            <span class="inline-block rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              {area}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2 text-start">
+        <a
+          href="/fa/projects"
+          class="focus-outline rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
+        >
+          پروژه‌ها
+        </a>
+        <a
+          href="/fa/about"
+          class="focus-outline rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-accent"
+        >
+          درباره من
+        </a>
+        <div class="flex items-center gap-2">
+          <Socials />
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest articles -->
+    <section class="max-w-4xl w-full self-center">
+      <h2 class="text-2xl font-bold mb-5">
+        <span class="text-accent-2">#</span> آخرین مقالات
+      </h2>
+      <PostsIndex type="list" />
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

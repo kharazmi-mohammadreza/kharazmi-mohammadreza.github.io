@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "../../projects/_components/ProjectCard.astro";
+import config from "@/config";
+
+const projects = await getCollection("projects");
+projects.sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  const da = a.data.pubDatetime?.getTime() ?? 0;
+  const db = b.data.pubDatetime?.getTime() ?? 0;
+  return db - da;
+});
+---
+
+<Layout
+  title={`پروژه‌ها | ${config.site.title}`}
+  description="پروژه‌های انتخابی نرم‌افزاری، مطالعات موردی مهندسی و آزمایش‌های هوش مصنوعی."
+  dir="rtl"
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle="پروژه‌ها" pageDesc="پروژه‌های انتخابی نرم‌افزاری و مطالعات موردی مهندسی.">
+    <div class="flex flex-col gap-4">
+      {projects.map(project => <ProjectCard {project} />)}
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>

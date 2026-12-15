@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+type Props = {
+  project: CollectionEntry<"projects">;
+};
+
+const { project } = Astro.props;
+const { data } = project;
+
+const slug = project.id.replace("projects/", "");
+const locale = Astro.currentLocale ?? "en";
+const projectUrl = getRelativeLocaleUrl(locale, `projects/${slug}`);
+
+const statusLabels: Record<string, string> = {
+  production: locale === "fa" ? "در تولید" : "In production",
+  development: locale === "fa" ? "در حال توسعه" : "In development",
+  research: locale === "fa" ? "پژوهشی" : "Research / exploration",
+  archived: locale === "fa" ? "مخفی‌سازی‌شده" : "Archived",
+  planning: locale === "fa" ? "در حال برنامه‌ریزی" : "Planning",
+};
+const readMore = locale === "fa" ? "بیشتر ←" : "Read more →";
+const githubLabel = locale === "fa" ? "گیت‌هاب" : "GitHub";
+const demoLabel = locale === "fa" ? "دمو زنده" : "Live demo";
+
+const statusClass: Record<string, string> = {
+  production: "bg-green-500/15 text-green-500",
+  development: "bg-accent/15 text-accent",
+  research: "bg-violet-500/15 text-violet-500",
+  archived: "bg-muted text-muted-foreground",
+  planning: "bg-muted text-muted-foreground",
+};
+---
+
+<article class="border-border bg-surface group relative mb-4 border-b p-4 md:mb-6 md:p-6">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class:list={[
+      "rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+      statusClass[data.status] ?? "bg-muted text-muted-foreground",
+    ]}>
+      {statusLabels[data.status] ?? data.status}
+    </span>
+    {data.tags.slice(0, 4).map(tag => (
+      <span class="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+        {tag}
+      </span>
+    ))}
+  </div>
+
+  <h3 class="mb-1 mt-3 text-lg font-semibold transition group-hover:text-accent">
+    <a href={projectUrl}>{data.title}</a>
+  </h3>
+
+  <p class="text-sm leading-6 text-muted-foreground">{data.description}</p>
+
+  {
+    data.stack.length > 0 && (
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {data.stack.slice(0, 6).map(tech => (
+          <span
+            class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground/70"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium">
+    <a
+      href={projectUrl}
+      class="text-accent transition hover:underline"
+    >
+      {readMore}
+    </a>
+    {data.github && (
+      <a
+        href={data.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground transition hover:text-accent"
+      >
+        {githubLabel}
+      </a>
+    )}
+    {data.demo && (
+      <a
+        href={data.demo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground transition hover:text-accent"
+      >
+        {demoLabel}
+      </a>
+    )}
+  </div>
+</article>

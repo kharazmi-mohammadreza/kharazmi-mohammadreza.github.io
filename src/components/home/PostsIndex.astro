@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPostUrl } from "@/utils/getPostPaths";
+import Card from "@/components/Card.astro";
+
+type Props = { type?: "list" | "card" };
+
+const { type = "list" } = Astro.props;
+
+const posts = await getCollection("posts");
+const latest = getSortedPosts(posts).slice(0, 5);
+---
+
+{
+  latest.length === 0 ? (
+    <p class="text-muted-foreground">No published articles yet.</p>
+  ) : type === "card" ? (
+    <ul class="space-y-2">
+      {latest.map(post => (
+        <Card variant="h3" {...post} />
+      ))}
+    </ul>
+  ) : (
+    <ul class="space-y-3">
+      {latest.map(post => (
+        <li class="border-border border-b pb-3">
+          <a
+            href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+            class="text-accent text-lg font-medium hover:underline underline-offset-4"
+          >
+            {post.data.title}
+          </a>
+          <p class="mt-1 text-sm text-muted-foreground">
+            {post.data.description}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}

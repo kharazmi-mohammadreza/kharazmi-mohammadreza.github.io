@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+type Props = {
+  lab: CollectionEntry<"lab">;
+};
+
+const { lab } = Astro.props;
+const { data } = lab;
+
+const slug = lab.id.replace("lab/", "");
+const locale = Astro.currentLocale ?? "en";
+const labUrl = getRelativeLocaleUrl(locale, `lab/${slug}`);
+
+const title = locale === "fa" && data.title_fa ? data.title_fa : data.title;
+const desc = locale === "fa" && data.description_fa ? data.description_fa : data.description;
+
+const statusLabels: Record<string, string> = {
+  planning: locale === "fa" ? "در حال برنامه‌ریزی" : "Planning",
+  "in-progress": locale === "fa" ? "در حال انجام" : "In progress",
+  complete: locale === "fa" ? "تکمیل‌شده" : "Complete",
+  archived: locale === "fa" ? "بایگانی‌شده" : "Archived",
+};
+const categoryLabels: Record<string, string> = {
+  "local-llm": locale === "fa" ? "ام‌ال‌ام محلی" : "Local LLM",
+  rag: locale === "fa" ? "RAG" : "RAG",
+  "ai-agents": locale === "fa" ? "عامل‌های AI" : "AI Agents",
+  "python-automation": locale === "fa" ? "اتوماسیون Python" : "Python Automation",
+  architecture: locale === "fa" ? "معماری نرم‌افزار" : "Architecture",
+  security: locale === "fa" ? "امنیت" : "Security",
+  benchmark: locale === "fa" ? "بنچ‌مارک" : "Benchmark",
+};
+const readMore = locale === "fa" ? "جزئیات ←" : "Details →";
+
+const statusClass: Record<string, string> = {
+  complete: "bg-green-50 text-green-700",
+  "in-progress": "bg-blue-50 text-blue-700",
+  planning: "bg-amber-50 text-amber-700",
+  archived: "bg-gray-100 text-gray-700",
+};
+---
+
+<article class="border-border bg-surface group relative mb-4 border-b p-4 md:mb-6 md:p-6">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class:list={["rounded-full px-2.5 py-0.5 text-[11px] font-semibold", statusClass[data.status] ?? ""]}>
+      {statusLabels[data.status] ?? data.status}
+    </span>
+    <span class="rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700">
+      {categoryLabels[data.category] ?? data.category}
+    </span>
+  </div>
+
+  <h2 class="mb-1 mt-3 text-lg font-semibold transition group-hover:text-accent">
+    <a href={labUrl}>{title}</a>
+  </h2>
+  <p class="text-sm leading-6 text-muted-foreground">{desc}</p>
+
+  {data.stack.length > 0 && (
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      {data.stack.slice(0, 6).map(tech => (
+        <span class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground/70">
+          {tech}
+        </span>
+      ))}
+    </div>
+  )}
+
+  <div class="mt-4 flex items-center gap-4 text-xs font-medium">
+    <a href={labUrl} class="text-accent transition hover:underline">
+      {readMore}
+    </a>
+  </div>
+</article>

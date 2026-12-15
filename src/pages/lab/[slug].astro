@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const experiments = await getCollection("lab");
+  return experiments.map(experiment => ({
+    params: { slug: experiment.id.replace("lab/", "") },
+    props: { experiment },
+  }));
+}
+
+const { experiment } = Astro.props;
+const { data } = experiment;
+
+const statusLabels: Record<string, string> = {
+  planning: "Planning",
+  "in-progress": "In progress",
+  complete: "Complete",
+  archived: "Archived",
+};
+const categoryLabels: Record<string, string> = {
+  "local-llm": "Local LLM",
+  rag: "RAG",
+  "ai-agents": "AI Agents",
+  "python-automation": "Python Automation",
+  architecture: "Architecture",
+  security: "Security",
+  benchmark: "Benchmark",
+};
+---
+
+<Layout
+  title={`${data.title} | ${config.site.title}`}
+  description={data.description}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={data.title} pageDesc={data.description}>
+    <div class="mb-6 flex flex-wrap items-center gap-2">
+      <span class="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+        {statusLabels[data.status] ?? data.status}
+      </span>
+      <span class="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-violet-500">
+        {categoryLabels[data.category] ?? data.category}
+      </span>
+      {data.pubDatetime && (
+        <span class="text-xs text-muted-foreground">
+          {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(data.pubDatetime)}
+        </span>
+      )}
+    </div>
+
+    <div class="prose-astro text-foreground [&>*:first-child]:mt-0">
+      {data.objective && (
+        <>
+          <h2>Objective</h2>
+          <p>{data.objective}</p>
+        </>
+      )}
+      {data.method && (
+        <>
+          <h2>Method</h2>
+          <p>{data.method}</p>
+        </>
+      )}
+      {data.findings && data.findings.length > 0 && (
+        <>
+          <h2>Findings</h2>
+          <ul>
+            {data.findings.map(finding => (
+              <li>{finding}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {data.caveats && data.caveats.length > 0 && (
+        <>
+          <h2>Caveats</h2>
+          <ul>
+            {data.caveats.map(caveat => (
+              <li>{caveat}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+
+    {data.stack.length > 0 && (
+      <div class="mt-6 flex flex-wrap gap-1.5">
+        {data.stack.map(tech => (
+          <span class="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground/70">
+            {tech}
+          </span>
+        ))}
+      </div>
+    )}
+  </Main>
+  <Footer />
+</Layout>

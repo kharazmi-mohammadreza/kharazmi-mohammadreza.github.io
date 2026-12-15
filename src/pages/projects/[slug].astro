@@ -1,0 +1,142 @@
+---
+import type { GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const projects = await getCollection("projects");
+  return projects.map(project => ({
+    params: { slug: project.id.replace("projects/", "") },
+    props: { project },
+  }));
+};
+
+type Props = { project: CollectionEntry<"projects"> };
+const { project } = Astro.props as Props;
+const { Content } = await render(project);
+const { data } = project;
+
+const statusLabels: Record<string, string> = {
+  production: "In production",
+  development: "In development",
+  research: "Research / exploration",
+  archived: "Archived",
+  planning: "Planning",
+};
+---
+
+<Layout
+  title={`${data.title} | ${config.site.title}`}
+  description={data.description}
+  ogImage={typeof data.ogImage === "string" ? data.ogImage : undefined}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={data.title} pageDesc={data.description}>
+    <div class="mb-6 flex flex-wrap items-center gap-2">
+      <span
+        class:list={[
+          "rounded-full px-3 py-1 text-xs font-semibold",
+          data.status === "production"
+            ? "bg-green-500/15 text-green-500"
+            : data.status === "research"
+              ? "bg-violet-500/15 text-violet-500"
+              : "bg-accent/15 text-accent",
+        ]}
+      >
+        {statusLabels[data.status] ?? data.status}
+      </span>
+      {data.tags.map(tag => (
+        <span class="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
+          {tag}
+        </span>
+      ))}
+    </div>
+
+    {
+      data.stack.length > 0 && (
+        <div class="mb-8">
+          <h2 class="mb-2 text-lg font-semibold">Technology stack</h2>
+          <ul class="flex flex-wrap gap-2">
+            {data.stack.map(tech => (
+              <li>
+                <span
+                  class="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-mono text-foreground/80"
+                >
+                  {tech}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="app-prose">
+      <Content />
+    </div>
+
+    {
+      (data.results?.length ?? 0) > 0 && (
+        <section class="mt-8">
+          <h2 class="mb-3 text-xl font-bold">
+            <span class="text-accent-2">#</span> Verified results
+          </h2>
+          <ul class="list-disc space-y-1 ps-5 text-foreground/90">
+            {data.results!.map(result => (
+              <li>{result}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      (data.limitations?.length ?? 0) > 0 && (
+        <section class="mt-8">
+          <h2 class="mb-3 text-xl font-bold">
+            <span class="text-accent-2">#</span> Known limitations
+          </h2>
+          <ul class="list-disc space-y-1 ps-5 text-muted-foreground">
+            {data.limitations!.map(item => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="mt-10 flex flex-wrap gap-3">
+      {data.github && (
+        <a
+          href={data.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground transition hover:border-accent"
+        >
+          View source on GitHub
+        </a>
+      )}
+      {data.demo && (
+        <a
+          href={data.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
+        >
+          Live demo
+        </a>
+      )}
+    </section>
+  </Main>
+
+  <Footer />
+</Layout>

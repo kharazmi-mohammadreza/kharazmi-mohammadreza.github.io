@@ -1,0 +1,78 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const email = "kharazmi.mohammadreza@yahoo.com";
+const github = "https://github.com/kharazmi-mohammadreza";
+const huggingFace = "https://huggingface.co/XWORAZMI";
+---
+
+<Layout
+  title={`Contact | ${config.site.title}`}
+  description="Reach out for collaboration opportunities, questions, or professional inquiries."
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Contact" pageDesc="Collaboration, questions, or inquiries.">
+    <div class="my-8">
+      <p class="mb-6 text-foreground/90">
+        I'm open to collaboration, technical discussions, and professional
+        opportunities. The fastest ways to reach me:
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a
+          href={`mailto:${email}`}
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">✉️</span>
+          <span>
+            <span class="block text-sm font-semibold">Email</span>
+            <span class="block text-sm text-muted-foreground">{email}</span>
+          </span>
+        </a>
+
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">💻</span>
+          <span>
+            <span class="block text-sm font-semibold">GitHub</span>
+            <span class="block text-sm text-muted-foreground">
+              github.com/kharazmi-mohammadreza
+            </span>
+          </span>
+        </a>
+
+        <a
+          href={huggingFace}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-outline flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition hover:border-accent"
+        >
+          <span class="text-lg">🤖</span>
+          <span>
+            <span class="block text-sm font-semibold">Hugging Face</span>
+            <span class="block text-sm text-muted-foreground">
+              huggingface.co/XWORAZMI
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-8 rounded-lg bg-muted/40 p-4 text-sm text-muted-foreground">
+        <strong class="text-foreground">Note:</strong> I don't operate a
+        contact form or collect visitor data. For project collaboration, please
+        include a short description of the work and timeline.
+      </div>
+    </div>
+  </Main>
+  <Footer />
+</Layout>
