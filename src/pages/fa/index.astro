@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+import ProjectCard from "@/pages/projects/_components/ProjectCard.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -7,6 +9,9 @@ import Socials from "@/components/Socials.astro";
 import config from "@/config";
 
 const { site } = config;
+const featuredProjects = (await getCollection("projects"))
+  .filter(project => project.data.featured)
+  .sort((a, b) => (b.data.pubDatetime?.getTime() ?? 0) - (a.data.pubDatetime?.getTime() ?? 0));
 
 const focusAreas = [
   "توسعه با کمک هوش مصنوعی",
@@ -74,6 +79,17 @@ const supporting = "ایده‌های پیچیده را به سیستم‌های
           <Socials />
         </div>
       </div>
+    </section>
+
+    <!-- پروژه‌های منتخب -->
+    <section class="max-w-4xl w-full self-center">
+      <h2 class="text-2xl font-bold mb-5">
+        <span class="text-accent-2">#</span> پروژه‌های منتخب
+      </h2>
+      <div class="flex flex-col gap-4">
+        {featuredProjects.map(project => <ProjectCard project={project} />)}
+      </div>
+      <a href="/fa/projects" class="text-sm font-semibold text-accent hover:underline">مشاهده همه پروژه‌ها ←</a>
     </section>
 
     <!-- Latest articles -->
