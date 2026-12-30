@@ -29,6 +29,10 @@ what I have built, what I understand, and where I am still learning. This
 site deliberately does not publish unverified credentials, invented
 experience, or fabricated metrics.
 
+## Selected coursework
+
+- **CS50's Introduction to Artificial Intelligence with Python** — Harvard University / CS50, completed in 2026. The course certificate records completion of twelve projects. [View the official CS50 certificate](https://cs50.harvard.edu/certificates/c8808a6e-df9f-4c02-9575-500d65c3814a).
+
 ## Contact
 
 - [GitHub](https://github.com/kharazmi-mohammadreza)
